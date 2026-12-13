@@ -55,6 +55,7 @@
     ],
     "scheme": "dropsieve",
     "slug": "dropsieve",
+    "version": "1.0.1",
     "userInterfaceStyle": "automatic",
     "web": {
       "favicon": "./assets/images/favicon.png",
