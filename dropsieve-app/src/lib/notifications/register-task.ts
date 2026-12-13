@@ -1,5 +1,5 @@
 import { CoinGeckoClient } from '@/lib/coingecko/client'
-import { defineBackgroundTask } from './background'
+import { configureNotificationHandler, defineBackgroundTask, ensureAlertsChannel } from './background'
 import {
   loadMintSet,
   loadWalletAddress,
@@ -9,9 +9,13 @@ import {
 } from './storage'
 
 /**
- * Registered synchronously in global scope at app startup so Android can
- * execute the 15-minute background fetch even when the app is closed.
+ * Registered synchronously in global scope at app startup so Android displays
+ * heads-up notifications and can execute the 15-minute background fetch even
+ * when DropSieve is closed.
  */
+configureNotificationHandler()
+void ensureAlertsChannel().catch(() => undefined)
+
 defineBackgroundTask(
   async () => {
     const client = CoinGeckoClient.fromEnv()

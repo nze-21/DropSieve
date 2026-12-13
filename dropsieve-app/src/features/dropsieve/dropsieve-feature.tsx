@@ -5,7 +5,12 @@ import { useMobileWallet } from '@wallet-ui/react-native-kit'
 import { CoinGeckoClient } from '@/lib/coingecko/client'
 import { getProxyBaseUrl } from '@/lib/config'
 import { DEMO_HOLDINGS, DEMO_NOTE, DEMO_PNL, DEMO_TRADES, DEMO_TRANSFERS } from '@/lib/demo/seed'
-import { registerBackgroundCheck, scheduleBackgroundNotifications } from '@/lib/notifications/background'
+import {
+  hasNotificationPermission,
+  registerBackgroundCheck,
+  scheduleBackgroundNotifications,
+  sendSystemNotification,
+} from '@/lib/notifications/background'
 import {
   loadMintSet,
   saveMintSet,
@@ -14,6 +19,7 @@ import {
   WATCHED_MINTS_KEY,
 } from '@/lib/notifications/storage'
 import { formatCompactUsd, formatSol, formatTokenAmount } from '@/lib/sieve/format'
+import { draftRealDropNotifications } from '@/lib/sieve/notify'
 import { findNewRealDrops, mintSet, sieveHoldings } from '@/lib/sieve/sieve'
 import type { ClassifiedHolding, Holding, PnlSummary, SieveResult, Trade, Transfer } from '@/lib/sieve/types'
 import { SWEEP_TARGETS, type SweepTarget } from '@/lib/solana/constants'
@@ -187,6 +193,16 @@ export function DropSieveFeature() {
   }, [account])
 
   useEffect(() => {
+    let active = true
+    void hasNotificationPermission().then((granted) => {
+      if (active) setNotificationsOn(granted)
+    })
+    return () => {
+      active = false
+    }
+  }, [])
+
+  useEffect(() => {
     if (!scanning) return
     const interval = setInterval(() => {
       setScanStage((prev) => (prev + 1) % SCAN_STAGES.length)
@@ -310,6 +326,13 @@ export function DropSieveFeature() {
         const scanned = sieveHoldings(holdings, undefined, watchedMints)
         const newDrops = findNewRealDrops(seenRef.current, scanned)
         if (newDrops.length > 0 && notificationsOn) {
+          for (const draft of draftRealDropNotifications(newDrops)) {
+            void sendSystemNotification({
+              title: draft.title,
+              body: draft.body,
+              data: { mint: draft.mint },
+            }).catch(() => undefined)
+          }
           setToast({
             title: `New real drop: ${newDrops.map((h) => h.symbol).join(', ')}`,
             body: 'Passed the $5 value and $10K liquidity sieve.',
@@ -337,15 +360,22 @@ export function DropSieveFeature() {
   }, [scan])
 
   const enableNotifications = useCallback(async () => {
+    setError(null)
     try {
-      await scheduleBackgroundNotifications()
+      const granted = await scheduleBackgroundNotifications()
+      if (!granted) {
+        setNotificationsOn(false)
+        setError('Notification permission was denied. Enable notifications for DropSieve in Android settings.')
+        return
+      }
       await registerBackgroundCheck()
       setNotificationsOn(true)
       setToast({
-        title: 'Background alerts enabled',
+        title: 'DropSieve alerts on',
         body: 'Checks every 15 minutes. Only new real drops ping you.',
       })
     } catch (err) {
+      setNotificationsOn(false)
       setError(err instanceof Error ? err.message : 'Notifications could not be turned on.')
     }
   }, [])
