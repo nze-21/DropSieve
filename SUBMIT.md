@@ -26,14 +26,14 @@ Track: Long Tail, Seeker Mobile Apps. Submissions close Dec 15, 2026,
   Fake Wallet.
 - [x] CoinGecko Analyst key claimed and verified live on Render proxy:
   `https://dropsieve-proxy.onrender.com` (`/api/health` -> `key-set`).
-- [x] Standalone Android `preview` APK built on EAS (`20fd9a03-3692-4bfe-af61-12916cdacfa4`):
-  `https://expo.dev/artifacts/eas/CWZio-IIDMDb4kkRWrPwHbnSV3Pghuw2Gd8qC2G_w2g.apk`
+- [x] Standalone Android `preview` APK `v1.0.1` built on EAS (`c37de51b-59e1-453b-8e20-50451ddd769f`):
+  `https://expo.dev/artifacts/eas/ymRq1sfEng2LxjzBhhiJGCWVAcMWLAt2tX0Z7GnEjqg.apk`
 - [x] Public GitHub repo (`https://github.com/nze-21/DropSieve`) with steady
-  commit history, `v1.0.0` release tag, and 3 live Android phone screenshots in
+  commit history, `v1.0.1` release tag, and 3 live Android phone screenshots in
   `docs/screenshots/` linked from `README.md`.
 - [x] Demo video recorded and uploaded: `https://youtu.be/41KC7Ad3FsI`
-- [x] Tests green: `dropsieve-app` 47/47 unit tests (8 files), `typecheck`
-  clean, `lint` clean; `server` 5/5 unit tests, `typecheck` clean, `build` clean.
+- [x] Tests green: `dropsieve-app` 50/50 unit tests (8 files), `typecheck`
+  clean, `lint` clean; `server` 6/6 unit tests, `typecheck` clean, `build` clean.
 
 ## Still open before clicking Submit
 

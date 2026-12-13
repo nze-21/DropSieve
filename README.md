@@ -10,8 +10,8 @@ Superteam Earn).
 
 ## Download & Demo
 
-- **GitHub Release (`v1.0.0` APK)**: https://github.com/nze-21/DropSieve/releases/tag/v1.0.0
-- **Direct Standalone Android APK**: https://expo.dev/artifacts/eas/CWZio-IIDMDb4kkRWrPwHbnSV3Pghuw2Gd8qC2G_w2g.apk
+- **GitHub Release (`v1.0.1` APK)**: https://github.com/nze-21/DropSieve/releases/tag/v1.0.1
+- **Direct Standalone Android APK**: https://expo.dev/artifacts/eas/ymRq1sfEng2LxjzBhhiJGCWVAcMWLAt2tX0Z7GnEjqg.apk
 - **Live Proxy**: https://dropsieve-proxy.onrender.com (`/api/health`)
 - **Demo Video**: https://youtu.be/41KC7Ad3FsI (walkthrough script in [DEMO.md](DEMO.md))
 
@@ -120,10 +120,10 @@ Android APK above or a development build rather than Expo Go.
 ## Automated Checks
 
 ```bash
-# App (47/47 unit tests, typecheck, lint)
+# App (50/50 unit tests, typecheck, lint)
 cd dropsieve-app && npm test && npm run typecheck && npm run lint
 
-# Proxy server (5/5 unit tests, typecheck, build)
+# Proxy server (6/6 unit tests, typecheck, build)
 cd server && npm test && npm run typecheck && npm run build
 ```
 
