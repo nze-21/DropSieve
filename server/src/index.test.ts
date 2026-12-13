@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { buildCoinGeckoUrl, isValidSolanaAddress } from './coingecko.js'
 import { TtlCache } from './cache.js'
+import { JUPITER_QUOTE_URL, JUPITER_SWAP_URL } from './index.js'
 import { createRateLimiter } from './rate-limit.js'
 
 describe('isValidSolanaAddress', () => {
@@ -38,5 +39,12 @@ describe('createRateLimiter', () => {
     expect(allow('1.2.3.4')).toBe(true)
     expect(allow('1.2.3.4')).toBe(false)
     expect(allow('5.6.7.8')).toBe(true)
+  })
+})
+
+describe('Jupiter swap proxy URLs', () => {
+  it('uses Jupiter lite-api swap v1 quote and swap endpoints', () => {
+    expect(JUPITER_QUOTE_URL).toBe('https://lite-api.jup.ag/swap/v1/quote')
+    expect(JUPITER_SWAP_URL).toBe('https://lite-api.jup.ag/swap/v1/swap')
   })
 })

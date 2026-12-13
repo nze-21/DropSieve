@@ -8,8 +8,8 @@ import { createRateLimiter } from './rate-limit.js'
 const PORT = Number(process.env.PORT ?? 3001)
 const COINGECKO_API_KEY = process.env.COINGECKO_API_KEY ?? ''
 const PROXY_API_KEY = process.env.PROXY_API_KEY ?? ''
-const JUPITER_QUOTE_URL = 'https://quote-api.jup.ag/v6/quote'
-const JUPITER_SWAP_URL = 'https://quote-api.jup.ag/v6/swap'
+export const JUPITER_QUOTE_URL = 'https://lite-api.jup.ag/swap/v1/quote'
+export const JUPITER_SWAP_URL = 'https://lite-api.jup.ag/swap/v1/swap'
 
 const cache = new TtlCache(30_000)
 const allowRequest = createRateLimiter({ windowMs: 60_000, max: 60 })
