@@ -31,6 +31,7 @@ Track: Long Tail, Seeker Mobile Apps. Submissions close Dec 15, 2026,
 - [x] Public GitHub repo (`https://github.com/nze-21/DropSieve`) with steady
   commit history, `v1.0.0` release tag, and 3 live Android phone screenshots in
   `docs/screenshots/` linked from `README.md`.
+- [x] Demo video recorded and uploaded: `https://youtu.be/41KC7Ad3FsI`
 - [x] Tests green: `dropsieve-app` 47/47 unit tests (8 files), `typecheck`
   clean, `lint` clean; `server` 5/5 unit tests, `typecheck` clean, `build` clean.
 
@@ -38,12 +39,7 @@ Track: Long Tail, Seeker Mobile Apps. Submissions close Dec 15, 2026,
 
 - [ ] Publish the `v1.0.0` GitHub Release UI entry at
   `https://github.com/nze-21/DropSieve/releases/new?tag=v1.0.0` and attach
-  `DropSieve-v1.0.0.apk` (already downloaded locally).
-- [ ] Install the final standalone `preview` APK (`CWZio-...apk`) on your
-  Android phone and run one full pass of `DEMO.md` (Demo + Live, Batch
-  Sweep/Close, Activity & PnL, Pending).
-- [ ] Record the demo video, max 3 minutes, following `DEMO.md`. Upload to
-  YouTube, Loom, or X (viewable by anyone with the link) once approved.
+  `DropSieve-v1.0.0.apk` (if not already published).
 - [ ] Submit on Superteam Earn, Seeker Mobile Apps track, before
   Dec 15, 23:59 UTC (only when Nonso says go): public GitHub repo, APK link,
   demo video, project name, how CoinGecko API is used, how Solana Mobile is

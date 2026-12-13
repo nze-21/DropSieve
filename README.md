@@ -13,7 +13,7 @@ Superteam Earn).
 - **GitHub Release (`v1.0.0` APK)**: https://github.com/nze-21/DropSieve/releases/tag/v1.0.0
 - **Direct Standalone Android APK**: https://expo.dev/artifacts/eas/CWZio-IIDMDb4kkRWrPwHbnSV3Pghuw2Gd8qC2G_w2g.apk
 - **Live Proxy**: https://dropsieve-proxy.onrender.com (`/api/health`)
-- **Demo Video**: Link added upon upload (walkthrough script in [DEMO.md](DEMO.md))
+- **Demo Video**: https://youtu.be/41KC7Ad3FsI (walkthrough script in [DEMO.md](DEMO.md))
 
 ## Screenshots (Android — Live Mainnet Wallet)
 
