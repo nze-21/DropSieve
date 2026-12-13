@@ -23,7 +23,11 @@ import { draftRealDropNotifications } from '@/lib/sieve/notify'
 import { findNewRealDrops, mintSet, sieveHoldings } from '@/lib/sieve/sieve'
 import type { ClassifiedHolding, Holding, PnlSummary, SieveResult, Trade, Transfer } from '@/lib/sieve/types'
 import { SWEEP_TARGETS, type SweepTarget } from '@/lib/solana/constants'
-import { signAndSendCloseAccount, signAndSendCloseAllAccounts } from '@/lib/solana/close-account'
+import {
+  fetchEmptyTokenAccounts,
+  signAndSendCloseAccount,
+  signAndSendCloseAllAccounts,
+} from '@/lib/solana/close-account'
 import { fetchSwapQuote, signAndSendSwap, type SwapQuote } from '@/lib/solana/swap'
 import { useAppCluster } from '@/features/cluster/data-access/cluster-provider'
 import { ShellUiPage } from '@/features/shell/ui/shell-ui-page'
@@ -317,13 +321,25 @@ export function DropSieveFeature() {
         }
         if (!account) throw new Error('Connect a wallet first.')
         const holdings = await cg.getBalances(account.address)
-        const [pnlRes, transfersRes, tradesRes] = await Promise.allSettled([
+        const [pnlRes, transfersRes, tradesRes, emptyAccountsRes] = await Promise.allSettled([
           cg.getPnl(account.address),
           cg.getTransfers(account.address),
           cg.getTrades(account.address),
+          fetchEmptyTokenAccounts(client, account.address),
         ])
-        rawHoldingsRef.current = holdings
-        const scanned = sieveHoldings(holdings, undefined, watchedMints)
+        const mergedHoldings: Holding[] = [...holdings]
+        if (emptyAccountsRes.status === 'fulfilled') {
+          const seenKeys = new Set(holdings.map((h) => h.tokenAccount ?? h.mint))
+          for (const emptyAcct of emptyAccountsRes.value) {
+            const key = emptyAcct.tokenAccount ?? emptyAcct.mint
+            if (!seenKeys.has(key) && !seenKeys.has(emptyAcct.mint)) {
+              mergedHoldings.push(emptyAcct)
+              seenKeys.add(key)
+            }
+          }
+        }
+        rawHoldingsRef.current = mergedHoldings
+        const scanned = sieveHoldings(mergedHoldings, undefined, watchedMints)
         const newDrops = findNewRealDrops(seenRef.current, scanned)
         if (newDrops.length > 0 && notificationsOn) {
           for (const draft of draftRealDropNotifications(newDrops)) {
@@ -350,7 +366,7 @@ export function DropSieveFeature() {
         setScanning(false)
       }
     },
-    [account, mode, notificationsOn, watchedMints],
+    [account, client, mode, notificationsOn, watchedMints],
   )
 
   const handleEnterDemo = useCallback(() => {

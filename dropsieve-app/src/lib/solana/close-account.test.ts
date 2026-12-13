@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { chunkCloseAccounts, resolveCloseableTokenAccount } from './close-account'
+import { chunkCloseAccounts, fetchEmptyTokenAccounts, resolveCloseableTokenAccount } from './close-account'
 import type { SolanaClient } from '@/features/cluster/data-access/create-solana-client'
 
 const OWNER = '86xCnPeV69n6t3DnyGvkKobf9FdN2H9oiVDdaMpo2MMY'
@@ -59,5 +59,30 @@ describe('chunkCloseAccounts', () => {
     expect(batches[0]).toHaveLength(10)
     expect(batches[1]).toHaveLength(10)
     expect(batches[2]).toHaveLength(3)
+  })
+})
+
+describe('fetchEmptyTokenAccounts', () => {
+  it('returns only zero-balance SPL token accounts with exact tokenAccount pubkey', async () => {
+    const send = vi.fn().mockResolvedValue({
+      value: [
+        {
+          pubkey: EMPTY_ATA,
+          account: { data: { parsed: { info: { mint: MINT, tokenAmount: { amount: '0', decimals: 6, uiAmount: 0 } } } } },
+        },
+        {
+          pubkey: 'NonEmptyAta11111111111111111111111111111111',
+          account: { data: { parsed: { info: { mint: MINT, tokenAmount: { amount: '500', decimals: 6, uiAmount: 0.0005 } } } } },
+        },
+      ],
+    })
+    const getTokenAccountsByOwner = vi.fn().mockReturnValue({ send })
+    const client = { rpc: { getTokenAccountsByOwner } } as unknown as SolanaClient
+
+    const empty = await fetchEmptyTokenAccounts(client, OWNER)
+    expect(empty).toHaveLength(1)
+    expect(empty[0].mint).toBe(MINT)
+    expect(empty[0].tokenAccount).toBe(EMPTY_ATA)
+    expect(empty[0].balanceUi).toBe(0)
   })
 })

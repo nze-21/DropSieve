@@ -13,7 +13,56 @@ import {
 } from '@solana/kit'
 import { getCloseAccountInstruction } from '@solana-program/token'
 import type { SolanaClient } from '@/features/cluster/data-access/create-solana-client'
+import type { Holding } from '@/lib/sieve/types'
 import type { Account, useMobileWallet } from '@wallet-ui/react-native-kit'
+
+export const SPL_TOKEN_PROGRAM_ID = 'TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA'
+
+/**
+ * Fetch zero-balance SPL token accounts directly from Solana RPC so Dead
+ * accounts are always discovered on Mainnet even when CoinGecko /balances
+ * omits 0-balance accounts.
+ */
+export async function fetchEmptyTokenAccounts(client: SolanaClient, owner: string): Promise<Holding[]> {
+  const res = await client.rpc
+    .getTokenAccountsByOwner(
+      address(owner),
+      { programId: address(SPL_TOKEN_PROGRAM_ID) },
+      { encoding: 'jsonParsed' },
+    )
+    .send()
+  const accounts = res.value ?? []
+  const empty: Holding[] = []
+  for (const entry of accounts) {
+    const info = (
+      entry.account.data as {
+        parsed?: {
+          info?: {
+            mint?: string
+            tokenAmount?: { amount?: string; decimals?: number; uiAmount?: number | null }
+          }
+        }
+      }
+    )?.parsed?.info
+    if (!info?.mint) continue
+    const isZero = info.tokenAmount?.amount === '0' || info.tokenAmount?.uiAmount === 0
+    if (!isZero) continue
+    empty.push({
+      mint: info.mint,
+      tokenAccount: String(entry.pubkey),
+      symbol: `${info.mint.slice(0, 4)}…`,
+      name: 'Empty SPL token account',
+      balanceRaw: '0',
+      decimals: info.tokenAmount?.decimals ?? 0,
+      balanceUi: 0,
+      usdValue: 0,
+      liquidityUsd: 0,
+      priceUsd: null,
+      priceChange24hPct: null,
+    })
+  }
+  return empty
+}
 
 type SignTransactions = ReturnType<typeof useMobileWallet>['signTransactions']
 
