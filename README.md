@@ -18,13 +18,14 @@ Superteam Earn).
 ## Verified on Solana Mainnet
 
 - **SPL Token Close-Account (reclaimed ~0.002 SOL rent via Phantom MWA)**: https://solscan.io/tx/2AXohzQw47Z7b6MzM9AvYVL1PfimEF39HFLc7VHceSUWeqaWKBgmyHRKsZYZftxCg9QnUU2gTPCqao9cHh5hN37Y (finalized, slot `481201838`)
-- **Live Android System Alert**: Verified high-priority notification outside the app on `v1.0.1` (see screenshot below).
+- **Jupiter v1 Sweep (`Sweep all real` -> SOL to USDC via Phantom MWA)**: Verified live on Mainnet (`-0.102818 SOL` -> `+5.893659 USDC`, see screenshot below).
+- **Live Android System Alert**: Verified high-priority notification outside the app on `v1.0.1`.
 
 ## Screenshots (Android `v1.0.1` — Live Mainnet)
 
-| Mainnet Real + Pending + 24h Chart | Android System Alert | Phantom MWA Confirmation | Confirmed Close-Account Receipt |
+| Mainnet Real + Pending + 24h Chart | Android System Alert | Jupiter Sweep in Phantom | Confirmed Close-Account Receipt |
 | --- | --- | --- | --- |
-| ![Mainnet Portfolio](docs/screenshots/mainnet-portfolio-real.jpg) | ![System Alert](docs/screenshots/android-system-alert.jpg) | ![Phantom Close](docs/screenshots/phantom-mainnet-close.jpg) | ![Close Confirmed](docs/screenshots/mainnet-close-confirmed.jpg) |
+| ![Mainnet Portfolio](docs/screenshots/mainnet-portfolio-real.jpg) | ![System Alert](docs/screenshots/android-system-alert.jpg) | ![Jupiter Swap](docs/screenshots/phantom-mainnet-swap.jpg) | ![Close Confirmed](docs/screenshots/mainnet-close-confirmed.jpg) |
 
 ## How the Sieve Works
 

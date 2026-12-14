@@ -52,5 +52,6 @@ Track: Long Tail, Seeker Mobile Apps. Submissions close Dec 15, 2026,
   notification outside the app, on-chain empty SPL token account discovery, and
   finalized Mainnet SPL close-account transaction:
   `https://solscan.io/tx/2AXohzQw47Z7b6MzM9AvYVL1PfimEF39HFLc7VHceSUWeqaWKBgmyHRKsZYZftxCg9QnUU2gTPCqao9cHh5hN37Y`
-- Live Jupiter v1 SOL->USDC quote and unsigned swap transaction verified HTTP
-  200 on the deployed Render proxy (`https://dropsieve-proxy.onrender.com`).
+- Live Jupiter v1 `Sweep all real` (SOL -> USDC) verified end-to-end on Android
+  Mainnet through Render proxy into Phantom MWA confirmation (`-0.102818 SOL` ->
+  `+5.893659 USDC`, screenshot in `docs/screenshots/phantom-mainnet-swap.jpg`).
