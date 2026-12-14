@@ -15,11 +15,16 @@ Superteam Earn).
 - **Live Proxy**: https://dropsieve-proxy.onrender.com (`/api/health`)
 - **Demo Video**: https://youtu.be/41KC7Ad3FsI (walkthrough script in [DEMO.md](DEMO.md))
 
-## Screenshots (Android — Live Mainnet Wallet)
+## Verified on Solana Mainnet
 
-| Phantom MWA Connect | Live Mainnet Scan | Scrollable Spam Filter & 24h % |
-| --- | --- | --- |
-| ![MWA Connect](docs/screenshots/mwa-phantom-connect.jpg) | ![Live Scan](docs/screenshots/live-scan-home.jpg) | ![Spam Scroll](docs/screenshots/live-spam-scroll.jpg) |
+- **SPL Token Close-Account (reclaimed ~0.002 SOL rent via Phantom MWA)**: https://solscan.io/tx/2AXohzQw47Z7b6MzM9AvYVL1PfimEF39HFLc7VHceSUWeqaWKBgmyHRKsZYZftxCg9QnUU2gTPCqao9cHh5hN37Y (finalized, slot `481201838`)
+- **Live Android System Alert**: Verified high-priority notification outside the app on `v1.0.1` (see screenshot below).
+
+## Screenshots (Android `v1.0.1` — Live Mainnet)
+
+| Mainnet Real + Pending + 24h Chart | Android System Alert | Phantom MWA Confirmation | Confirmed Close-Account Receipt |
+| --- | --- | --- | --- |
+| ![Mainnet Portfolio](docs/screenshots/mainnet-portfolio-real.jpg) | ![System Alert](docs/screenshots/android-system-alert.jpg) | ![Phantom Close](docs/screenshots/phantom-mainnet-close.jpg) | ![Close Confirmed](docs/screenshots/mainnet-close-confirmed.jpg) |
 
 ## How the Sieve Works
 

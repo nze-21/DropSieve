@@ -47,8 +47,10 @@ Track: Long Tail, Seeker Mobile Apps. Submissions close Dec 15, 2026,
 
 ## Honest verification notes
 
-- Live Phantom MWA connect, Mainnet CoinGecko scan, Pending/Spam filtering,
-  24h % display, and alert toggles were verified on an Android phone.
-- Live Mainnet Jupiter swap execution and live SPL Token close-account
-  execution are unit-tested (`swap.test.ts`, `close-account.test.ts`) and
-  demo-simulated, but have not been broadcast with real mainnet funds yet.
+- Verified live on Android (`v1.0.1`) on Solana Mainnet: Phantom MWA connect,
+  CoinGecko balances/24h %/Pending/Spam scan, high-priority Android system
+  notification outside the app, on-chain empty SPL token account discovery, and
+  finalized Mainnet SPL close-account transaction:
+  `https://solscan.io/tx/2AXohzQw47Z7b6MzM9AvYVL1PfimEF39HFLc7VHceSUWeqaWKBgmyHRKsZYZftxCg9QnUU2gTPCqao9cHh5hN37Y`
+- Live Jupiter v1 SOL->USDC quote and unsigned swap transaction verified HTTP
+  200 on the deployed Render proxy (`https://dropsieve-proxy.onrender.com`).
