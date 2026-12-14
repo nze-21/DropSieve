@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { buildCoinGeckoUrl, isValidSolanaAddress } from './coingecko.js'
 import { TtlCache } from './cache.js'
-import { JUPITER_QUOTE_URL, JUPITER_SWAP_URL } from './index.js'
+import { JUPITER_QUOTE_URL, JUPITER_SWAP_URL, normalizeJupiterMint, WRAPPED_SOL_MINT } from './index.js'
 import { createRateLimiter } from './rate-limit.js'
 
 describe('isValidSolanaAddress', () => {
@@ -46,5 +46,11 @@ describe('Jupiter swap proxy URLs', () => {
   it('uses Jupiter lite-api swap v1 quote and swap endpoints', () => {
     expect(JUPITER_QUOTE_URL).toBe('https://lite-api.jup.ag/swap/v1/quote')
     expect(JUPITER_SWAP_URL).toBe('https://lite-api.jup.ag/swap/v1/swap')
+  })
+  it('normalizes CoinGecko native SOL system address to Wrapped SOL mint for Jupiter', () => {
+    expect(normalizeJupiterMint('11111111111111111111111111111111')).toBe(WRAPPED_SOL_MINT)
+    expect(normalizeJupiterMint('EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v')).toBe(
+      'EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v',
+    )
   })
 })

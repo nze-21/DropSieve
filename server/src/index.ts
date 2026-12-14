@@ -10,6 +10,14 @@ const COINGECKO_API_KEY = process.env.COINGECKO_API_KEY ?? ''
 const PROXY_API_KEY = process.env.PROXY_API_KEY ?? ''
 export const JUPITER_QUOTE_URL = 'https://lite-api.jup.ag/swap/v1/quote'
 export const JUPITER_SWAP_URL = 'https://lite-api.jup.ag/swap/v1/swap'
+export const NATIVE_SOL_SYSTEM_ADDRESS = '11111111111111111111111111111111'
+export const WRAPPED_SOL_MINT = 'So11111111111111111111111111111111111111112'
+/** Lamports reserved for gas + destination ATA rent when sweeping native SOL. */
+const NATIVE_SOL_FEE_RESERVE_LAMPORTS = 5_000_000n
+
+export function normalizeJupiterMint(mint: string): string {
+  return mint === NATIVE_SOL_SYSTEM_ADDRESS ? WRAPPED_SOL_MINT : mint
+}
 
 const cache = new TtlCache(30_000)
 const allowRequest = createRateLimiter({ windowMs: 60_000, max: 60 })
@@ -83,8 +91,32 @@ export function createApp() {
   // Jupiter quote, no key needed. The app never calls Jupiter directly.
   app.get('/api/jupiter/quote', async (req: Request, res: Response) => {
     const url = new URL(JUPITER_QUOTE_URL)
+    const rawInputMint = typeof req.query.inputMint === 'string' ? req.query.inputMint : ''
+    const rawOutputMint = typeof req.query.outputMint === 'string' ? req.query.outputMint : ''
+    const inputMint = normalizeJupiterMint(rawInputMint)
+    const outputMint = normalizeJupiterMint(rawOutputMint)
+
+    if (inputMint && outputMint && inputMint === outputMint) {
+      res.status(400).json({ error: 'Input and output token are the same. Pick a different sweep target.' })
+      return
+    }
+
     for (const [key, value] of Object.entries(req.query)) {
-      if (typeof value === 'string') url.searchParams.set(key, value)
+      if (typeof value !== 'string') continue
+      if (key === 'inputMint') {
+        url.searchParams.set(key, inputMint)
+      } else if (key === 'outputMint') {
+        url.searchParams.set(key, outputMint)
+      } else if (key === 'amount' && rawInputMint === NATIVE_SOL_SYSTEM_ADDRESS && /^\d+$/.test(value)) {
+        const rawLamports = BigInt(value)
+        const swappable =
+          rawLamports > NATIVE_SOL_FEE_RESERVE_LAMPORTS * 2n
+            ? rawLamports - NATIVE_SOL_FEE_RESERVE_LAMPORTS
+            : rawLamports
+        url.searchParams.set(key, swappable.toString())
+      } else {
+        url.searchParams.set(key, value)
+      }
     }
     try {
       const upstream = await fetch(url.toString(), { headers: { accept: 'application/json' } })
